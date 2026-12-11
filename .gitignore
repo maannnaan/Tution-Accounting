@@ -1,0 +1,13 @@
+# Editors / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Secrets and machine-specific config
+.env
+.env.local
+local.properties
+*.jks
+*.keystore

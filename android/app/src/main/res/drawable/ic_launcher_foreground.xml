@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Ledger book -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M34,30h34a6,6 0,0 1,6 6v36a6,6 0,0 1,-6 6H34a4,4 0,0 1,-4 -4V34a4,4 0,0 1,4 -4z" />
+    <path android:fillColor="#1B2B4B" android:pathData="M38,30h3v48h-3z" />
+    <path android:fillColor="#C9D3E6" android:pathData="M46,42h20v3H46zM46,50h20v3H46zM46,58h12v3H46z" />
+    <!-- Paid tick -->
+    <path android:fillColor="#10B981"
+        android:pathData="M70,58a12,12 0,1 1,0 24a12,12 0,1 1,0 -24z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M64.5,70.2l2.1,-2.1l2.6,2.6l5.7,-5.7l2.1,2.1l-7.8,7.8z" />
+</vector>
