@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -5,6 +7,14 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+}
+
+// Release signing comes from ../signing/keystore.properties (git-ignored). Without it the
+// release build is produced unsigned, so a fresh clone still builds.
+val signingDir = rootProject.file("../signing")
+val signingProps = Properties().apply {
+    val f = signingDir.resolve("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -23,8 +33,20 @@ android {
         buildConfigField("String", "DEFAULT_API_BASE_URL", "\"https://your-backend.example.com/\"")
     }
 
+    signingConfigs {
+        if (!signingProps.isEmpty) {
+            create("release") {
+                storeFile = signingDir.resolve(signingProps.getProperty("storeFile"))
+                storePassword = signingProps.getProperty("storePassword")
+                keyAlias = signingProps.getProperty("keyAlias")
+                keyPassword = signingProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

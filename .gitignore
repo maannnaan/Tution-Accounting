@@ -11,3 +11,11 @@ Thumbs.db
 local.properties
 *.jks
 *.keystore
+
+# Release signing key and its password: back these up, never commit them
+signing/
+keystore.properties
+
+# Built APKs
+release/
+*.apk
